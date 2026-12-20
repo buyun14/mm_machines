@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "cdc",
+    "ebe"
+  ],
+  "key": {
+    "a": "minecraft:glowstone",
+    "b": "mm_mining:item_lantern_nether",
+    "c": "minecraft:soul_soil",
+    "d": "mm_mining:item_upgrade_speed_world",
+    "e": "minecraft:magma_block"
+  },
+  "result": {
+    "id": "mm_mining:item_upgrade_speed_nether",
+    "count": 1
+  }
+}

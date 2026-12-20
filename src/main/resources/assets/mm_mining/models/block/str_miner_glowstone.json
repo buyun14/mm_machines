@@ -1,0 +1,9 @@
+{
+  "parent": "mm_mining:custom/str_miner_glowstone",
+  "textures": {
+    "all": "mm_mining:block/icon_miner_glowstone",
+    "particle": "mm_mining:block/icon_miner_glowstone",
+    "0": "mm_mining:block/str_miner_glowstone"
+  },
+  "render_type": "cutout"
+}

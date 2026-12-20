@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "cdc",
+    "cec"
+  ],
+  "key": {
+    "a": "minecraft:iron_ingot",
+    "b": "mm_farming:item_fertilizer_world",
+    "c": "minecraft:oak_planks",
+    "d": "minecraft:crafting_table",
+    "e": "minecraft:chest"
+  },
+  "result": {
+    "id": "mm_farming:block_crafter_farm",
+    "count": 1
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "parent": "mm_farming:custom/str_farm_plantfd_rice",
+  "textures": {
+    "all": "mm_farming:block/icon_farm_plantfd_rice",
+    "particle": "mm_farming:block/icon_farm_plantfd_rice",
+    "0": "mm_farming:block/str_farm_plantfd_rice"
+  },
+  "render_type": "cutout"
+}

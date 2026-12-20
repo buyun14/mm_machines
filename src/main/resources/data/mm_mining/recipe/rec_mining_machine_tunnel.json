@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "cdc",
+    "efe"
+  ],
+  "key": {
+    "a": "mm_mining:item_ancient_shard_tiny",
+    "b": "mm_mining:item_lantern_world",
+    "c": "minecraft:copper_block",
+    "d": "minecraft:redstone_block",
+    "e": "minecraft:iron_block",
+    "f": "minecraft:blast_furnace"
+  },
+  "result": {
+    "id": "mm_mining:str_mining_machine_tunnel",
+    "count": 1
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "parent": "mm_farming:custom/str_farm_tree_crimson",
+  "textures": {
+    "all": "mm_farming:block/icon_farm_tree_crimson",
+    "particle": "mm_farming:block/icon_farm_tree_crimson",
+    "0": "mm_farming:block/str_farm_tree_crimson"
+  },
+  "render_type": "cutout"
+}

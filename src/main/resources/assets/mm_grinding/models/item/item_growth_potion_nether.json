@@ -1,0 +1,6 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "mm_grinding:item/item_growth_potion_nether"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "parent": "mm_grinding:custom/str_grinder_mob_guardian_elder",
+  "textures": {
+    "all": "mm_grinding:block/icon_grinder_mob_sea",
+    "particle": "mm_grinding:block/icon_grinder_mob_sea",
+    "0": "mm_grinding:block/str_grinder_mob_guardian_elder"
+  },
+  "render_type": "cutout"
+}

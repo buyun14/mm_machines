@@ -1,0 +1,9 @@
+{
+  "parent": "mm_farming:custom/block_crafter_farm",
+  "textures": {
+    "all": "mm_farming:block/icon_crafter_farm",
+    "particle": "mm_farming:block/icon_crafter_farm",
+    "0": "mm_farming:block/block_crafter_farm"
+  },
+  "render_type": "cutout"
+}

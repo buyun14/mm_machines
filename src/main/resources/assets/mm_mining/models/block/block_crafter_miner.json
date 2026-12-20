@@ -1,0 +1,9 @@
+{
+  "parent": "mm_mining:custom/block_crafter_miner",
+  "textures": {
+    "all": "mm_mining:block/icon_crafter_miner",
+    "particle": "mm_mining:block/icon_crafter_miner",
+    "0": "mm_mining:block/block_crafter_miner"
+  },
+  "render_type": "cutout"
+}

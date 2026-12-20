@@ -1,0 +1,9 @@
+{
+  "parent": "mm_farming:custom/str_farm_plant_carrot",
+  "textures": {
+    "all": "mm_farming:block/icon_farm_plant_carrot",
+    "particle": "mm_farming:block/icon_farm_plant_carrot",
+    "0": "mm_farming:block/str_farm_plant_carrot"
+  },
+  "render_type": "cutout"
+}

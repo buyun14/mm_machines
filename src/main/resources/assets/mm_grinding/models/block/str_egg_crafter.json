@@ -1,0 +1,9 @@
+{
+  "parent": "mm_grinding:custom/str_egg_crafter",
+  "textures": {
+    "all": "mm_grinding:block/icon_egg_crafter",
+    "particle": "mm_grinding:block/icon_egg_crafter",
+    "0": "mm_grinding:block/str_egg_crafter"
+  },
+  "render_type": "cutout"
+}

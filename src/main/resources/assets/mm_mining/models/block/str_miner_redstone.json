@@ -1,0 +1,9 @@
+{
+  "parent": "mm_mining:custom/str_miner_redstone",
+  "textures": {
+    "all": "mm_mining:block/icon_miner_redstone",
+    "particle": "mm_mining:block/icon_miner_redstone",
+    "0": "mm_mining:block/str_miner_redstone"
+  },
+  "render_type": "cutout"
+}

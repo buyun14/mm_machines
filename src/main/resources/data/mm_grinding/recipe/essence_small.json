@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "##",
+    "##"
+  ],
+  "key": {
+    "#": "mm_grinding:item_essence_tiny"
+  },
+  "result": {
+    "id": "mm_grinding:item_essence_small"
+  }
+}

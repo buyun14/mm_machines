@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "a",
+    "b",
+    "c"
+  ],
+  "key": {
+    "a": "minecraft:oak_planks",
+    "b": "minecraft:glass_bottle",
+    "c": "minecraft:glass"
+  },
+  "result": {
+    "id": "mm_grinding:item_mob_catcher",
+    "count": 1
+  }
+}

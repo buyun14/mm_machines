@@ -1,0 +1,10 @@
+{
+  "parent": "mm_grinding:custom/str_grinder_boss_dragon",
+  "textures": {
+    "all": "mm_grinding:block/icon_grinder_boss_dragon",
+    "particle": "mm_grinding:block/icon_grinder_boss_dragon",
+    "0": "mm_grinding:block/str_grinder_0_ender",
+    "1": "mm_grinding:block/str_grinder_boss_dragon"
+  },
+  "render_type": "cutout"
+}

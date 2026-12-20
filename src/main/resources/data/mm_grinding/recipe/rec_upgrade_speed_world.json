@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "cdc",
+    "ebe"
+  ],
+  "key": {
+    "a": "minecraft:coal",
+    "b": "mm_grinding:item_growth_potion_world",
+    "c": "minecraft:copper_ingot",
+    "d": "minecraft:clock",
+    "e": "minecraft:iron_ingot"
+  },
+  "result": {
+    "id": "mm_grinding:item_upgrade_speed_world",
+    "count": 1
+  }
+}

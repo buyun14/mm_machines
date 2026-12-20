@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "abc",
+    "bdb",
+    "ebf"
+  ],
+  "key": {
+    "a": "minecraft:warped_fungus",
+    "b": "minecraft:bone_meal",
+    "c": "minecraft:crimson_fungus",
+    "d": "minecraft:shroomlight",
+    "e": "minecraft:crimson_roots",
+    "f": "minecraft:warped_roots"
+  },
+  "result": {
+    "id": "mm_farming:item_fertilizer_nether",
+    "count": 1
+  }
+}

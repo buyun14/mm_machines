@@ -1,0 +1,9 @@
+{
+  "parent": "mm_farming:custom/str_farm_plant_cactus",
+  "textures": {
+    "all": "mm_farming:block/icon_farm_plant_cactus",
+    "particle": "mm_farming:block/icon_farm_plant_cactus",
+    "0": "mm_farming:block/str_farm_plant_cactus"
+  },
+  "render_type": "cutout"
+}

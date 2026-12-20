@@ -1,0 +1,10 @@
+{
+  "parent": "mm_grinding:custom/str_grinder_boss_wither",
+  "textures": {
+    "all": "mm_grinding:block/icon_grinder_boss_wither",
+    "particle": "mm_grinding:block/icon_grinder_boss_wither",
+    "0": "mm_grinding:block/str_grinder_0_nether",
+    "1": "mm_grinding:block/str_grinder_boss_wither"
+  },
+  "render_type": "cutout"
+}

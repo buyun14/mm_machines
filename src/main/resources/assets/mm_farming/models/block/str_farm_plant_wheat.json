@@ -1,0 +1,9 @@
+{
+  "parent": "mm_farming:custom/str_farm_plant_wheat",
+  "textures": {
+    "all": "mm_farming:block/icon_farm_plant_wheat",
+    "particle": "mm_farming:block/icon_farm_plant_wheat",
+    "0": "mm_farming:block/str_farm_plant_wheat"
+  },
+  "render_type": "cutout"
+}

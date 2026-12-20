@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " a ",
+    "aba",
+    "cad"
+  ],
+  "key": {
+    "a": "minecraft:iron_ingot",
+    "b": "minecraft:soul_lantern",
+    "c": "minecraft:glowstone_dust",
+    "d": "minecraft:quartz"
+  },
+  "result": {
+    "id": "mm_mining:item_lantern_nether",
+    "count": 1
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "abb",
+    "cdd",
+    "eee"
+  ],
+  "key": {
+    "a": "minecraft:iron_trapdoor",
+    "b": "minecraft:grindstone",
+    "c": "minecraft:hopper",
+    "d": "minecraft:iron_block",
+    "e": "minecraft:bricks"
+  },
+  "result": {
+    "id": "mm_mining:str_crusher",
+    "count": 1
+  }
+}

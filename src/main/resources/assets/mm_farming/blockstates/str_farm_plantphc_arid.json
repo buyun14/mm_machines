@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "mm_farming:block/str_farm_plantphc_arid"
+    },
+    "facing=east": {
+      "model": "mm_farming:block/str_farm_plantphc_arid",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "mm_farming:block/str_farm_plantphc_arid",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "mm_farming:block/str_farm_plantphc_arid",
+      "y": 270
+    }
+  }
+}

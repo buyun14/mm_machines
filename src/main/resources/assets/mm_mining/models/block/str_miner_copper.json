@@ -1,0 +1,9 @@
+{
+  "parent": "mm_mining:custom/str_miner_copper",
+  "textures": {
+    "all": "mm_mining:block/icon_miner_copper",
+    "particle": "mm_mining:block/icon_miner_copper",
+    "0": "mm_mining:block/str_miner_copper"
+  },
+  "render_type": "cutout"
+}

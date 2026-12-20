@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "mm_farming:block/str_farm_plantphc_windy"
+    },
+    "facing=east": {
+      "model": "mm_farming:block/str_farm_plantphc_windy",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "mm_farming:block/str_farm_plantphc_windy",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "mm_farming:block/str_farm_plantphc_windy",
+      "y": 270
+    }
+  }
+}

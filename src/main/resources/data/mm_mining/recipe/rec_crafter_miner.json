@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "cdc",
+    "cec"
+  ],
+  "key": {
+    "a": "minecraft:iron_ingot",
+    "b": "mm_mining:item_lantern_world",
+    "c": "minecraft:oak_planks",
+    "d": "minecraft:crafting_table",
+    "e": "minecraft:chest"
+  },
+  "result": {
+    "id": "mm_mining:block_crafter_miner",
+    "count": 1
+  }
+}

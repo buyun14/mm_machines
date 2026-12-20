@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "bcb",
+    "aba"
+  ],
+  "key": {
+    "a": "minecraft:chorus_fruit",
+    "b": "minecraft:bone_meal",
+    "c": "minecraft:chorus_flower"
+  },
+  "result": {
+    "id": "mm_farming:item_fertilizer_ender",
+    "count": 1
+  }
+}

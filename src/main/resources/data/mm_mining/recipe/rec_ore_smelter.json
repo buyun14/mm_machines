@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aab",
+    "ccd",
+    "bbb"
+  ],
+  "key": {
+    "a": "minecraft:cauldron",
+    "b": "minecraft:bricks",
+    "c": "minecraft:iron_block",
+    "d": "minecraft:blast_furnace"
+  },
+  "result": {
+    "id": "mm_mining:str_ore_smelter",
+    "count": 1
+  }
+}

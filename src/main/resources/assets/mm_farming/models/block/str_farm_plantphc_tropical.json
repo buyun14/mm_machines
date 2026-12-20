@@ -1,0 +1,9 @@
+{
+  "parent": "mm_farming:custom/str_farm_plantphc_tropical",
+  "textures": {
+    "all": "mm_farming:block/icon_farm_plantphc_tropical",
+    "particle": "mm_farming:block/icon_farm_plantphc_tropical",
+    "0": "mm_farming:block/str_farm_plantphc_tropical"
+  },
+  "render_type": "cutout"
+}

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aaa",
+    "bcd",
+    "eee"
+  ],
+  "key": {
+    "a": "minecraft:oak_planks",
+    "b": "minecraft:hay_block",
+    "c": "minecraft:crafting_table",
+    "d": "mm_grinding:item_essence_big",
+    "e": "minecraft:oak_log"
+  },
+  "result": {
+    "id": "mm_grinding:str_egg_crafter",
+    "count": 1
+  }
+}

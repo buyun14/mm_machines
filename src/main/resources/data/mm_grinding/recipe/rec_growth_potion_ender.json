@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "a",
+    "b",
+    "c"
+  ],
+  "key": {
+    "a": "minecraft:shulker_shell",
+    "b": "minecraft:glass_bottle",
+    "c": "minecraft:ender_pearl"
+  },
+  "result": {
+    "id": "mm_grinding:item_growth_potion_ender",
+    "count": 1
+  }
+}

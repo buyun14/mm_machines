@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "mm_farming:block/str_farm_plantfd_tomato"
+    },
+    "facing=east": {
+      "model": "mm_farming:block/str_farm_plantfd_tomato",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "mm_farming:block/str_farm_plantfd_tomato",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "mm_farming:block/str_farm_plantfd_tomato",
+      "y": 270
+    }
+  }
+}

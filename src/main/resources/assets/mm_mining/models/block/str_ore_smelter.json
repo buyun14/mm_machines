@@ -1,0 +1,9 @@
+{
+  "parent": "mm_mining:custom/str_ore_smelter",
+  "textures": {
+    "all": "mm_mining:block/icon_ore_smelter",
+    "particle": "mm_mining:block/icon_ore_smelter",
+    "0": "mm_mining:block/str_ore_smelter"
+  },
+  "render_type": "cutout"
+}

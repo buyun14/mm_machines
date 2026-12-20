@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "mm_farming:block/str_farm_plant_cactus"
+    },
+    "facing=east": {
+      "model": "mm_farming:block/str_farm_plant_cactus",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "mm_farming:block/str_farm_plant_cactus",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "mm_farming:block/str_farm_plant_cactus",
+      "y": 270
+    }
+  }
+}

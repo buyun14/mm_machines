@@ -1,0 +1,9 @@
+{
+  "parent": "mm_grinding:custom/block_crafter_grinder",
+  "textures": {
+    "all": "mm_grinding:block/icon_crafter_grinder",
+    "particle": "mm_grinding:block/icon_crafter_grinder",
+    "0": "mm_grinding:block/block_crafter_grinder"
+  },
+  "render_type": "cutout"
+}

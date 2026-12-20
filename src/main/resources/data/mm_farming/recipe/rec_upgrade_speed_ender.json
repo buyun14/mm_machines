@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "cdc",
+    "ebe"
+  ],
+  "key": {
+    "a": "minecraft:purpur_block",
+    "b": "mm_farming:item_fertilizer_ender",
+    "c": "minecraft:end_stone",
+    "d": "mm_farming:item_upgrade_speed_nether",
+    "e": "minecraft:obsidian"
+  },
+  "result": {
+    "id": "mm_farming:item_upgrade_speed_ender",
+    "count": 1
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "parent": "mm_mining:custom/str_miner_amethyst",
+  "textures": {
+    "all": "mm_mining:block/icon_miner_amethyst",
+    "particle": "mm_mining:block/icon_miner_amethyst",
+    "0": "mm_mining:block/str_miner_amethyst"
+  },
+  "render_type": "cutout"
+}

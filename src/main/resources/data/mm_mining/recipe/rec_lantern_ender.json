@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " a ",
+    "aba",
+    "cad"
+  ],
+  "key": {
+    "a": "minecraft:iron_ingot",
+    "b": "minecraft:end_rod",
+    "c": "minecraft:chorus_fruit",
+    "d": "minecraft:ender_pearl"
+  },
+  "result": {
+    "id": "mm_mining:item_lantern_ender",
+    "count": 1
+  }
+}

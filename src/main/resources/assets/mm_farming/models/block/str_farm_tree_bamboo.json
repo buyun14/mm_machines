@@ -1,0 +1,9 @@
+{
+  "parent": "mm_farming:custom/str_farm_tree_bamboo",
+  "textures": {
+    "all": "mm_farming:block/icon_farm_tree_bamboo",
+    "particle": "mm_farming:block/icon_farm_tree_bamboo",
+    "0": "mm_farming:block/str_farm_tree_bamboo"
+  },
+  "render_type": "cutout"
+}

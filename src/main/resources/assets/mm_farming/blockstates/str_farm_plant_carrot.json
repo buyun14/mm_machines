@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "mm_farming:block/str_farm_plant_carrot"
+    },
+    "facing=east": {
+      "model": "mm_farming:block/str_farm_plant_carrot",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "mm_farming:block/str_farm_plant_carrot",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "mm_farming:block/str_farm_plant_carrot",
+      "y": 270
+    }
+  }
+}

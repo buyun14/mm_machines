@@ -1,0 +1,9 @@
+{
+  "parent": "mm_mining:custom/str_minerimmer_silver",
+  "textures": {
+    "all": "mm_mining:block/icon_minerimmer_silver",
+    "particle": "mm_mining:block/icon_minerimmer_silver",
+    "0": "mm_mining:block/str_minerimmer_silver"
+  },
+  "render_type": "cutout"
+}

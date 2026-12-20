@@ -1,0 +1,9 @@
+{
+  "parent": "mm_mining:custom/str_miner_debris",
+  "textures": {
+    "all": "mm_mining:block/icon_miner_debris",
+    "particle": "mm_mining:block/icon_miner_debris",
+    "0": "mm_mining:block/str_miner_debris"
+  },
+  "render_type": "cutout"
+}

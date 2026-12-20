@@ -1,0 +1,9 @@
+{
+  "parent": "mm_farming:custom/str_farm_plantphc_arid",
+  "textures": {
+    "all": "mm_farming:block/icon_farm_plantphc_arid",
+    "particle": "mm_farming:block/icon_farm_plantphc_arid",
+    "0": "mm_farming:block/str_farm_plantphc_arid"
+  },
+  "render_type": "cutout"
+}

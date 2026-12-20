@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "##",
+    "##"
+  ],
+  "key": {
+    "#": "mm_mining:item_ancient_shard_tiny"
+  },
+  "result": {
+    "id": "mm_mining:item_ancient_shard_small"
+  }
+}

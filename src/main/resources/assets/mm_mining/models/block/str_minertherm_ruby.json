@@ -1,0 +1,9 @@
+{
+  "parent": "mm_mining:custom/str_minertherm_ruby",
+  "textures": {
+    "all": "mm_mining:block/icon_minertherm_ruby",
+    "particle": "mm_mining:block/icon_minertherm_ruby",
+    "0": "mm_mining:block/str_minertherm_ruby"
+  },
+  "render_type": "cutout"
+}

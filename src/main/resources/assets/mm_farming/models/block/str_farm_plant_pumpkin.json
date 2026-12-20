@@ -1,0 +1,9 @@
+{
+  "parent": "mm_farming:custom/str_farm_plant_pumpkin",
+  "textures": {
+    "all": "mm_farming:block/icon_farm_plant_pumpkin",
+    "particle": "mm_farming:block/icon_farm_plant_pumpkin",
+    "0": "mm_farming:block/str_farm_plant_pumpkin"
+  },
+  "render_type": "cutout"
+}

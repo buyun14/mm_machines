@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "mm_mining:block/str_minertherm_apatite"
+    },
+    "facing=east": {
+      "model": "mm_mining:block/str_minertherm_apatite",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "mm_mining:block/str_minertherm_apatite",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "mm_mining:block/str_minertherm_apatite",
+      "y": 270
+    }
+  }
+}

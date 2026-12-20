@@ -1,0 +1,9 @@
+{
+  "parent": "mm_grinding:custom/str_grinder_mob_zombie",
+  "textures": {
+    "all": "mm_grinding:block/icon_grinder_mob_world",
+    "particle": "mm_grinding:block/icon_grinder_mob_world",
+    "0": "mm_grinding:block/str_grinder_mob_zombie"
+  },
+  "render_type": "cutout"
+}

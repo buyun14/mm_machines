@@ -1,0 +1,9 @@
+{
+  "parent": "mm_farming:custom/str_farm_tree_birch",
+  "textures": {
+    "all": "mm_farming:block/icon_farm_tree_birch",
+    "particle": "mm_farming:block/icon_farm_tree_birch",
+    "0": "mm_farming:block/str_farm_tree_birch"
+  },
+  "render_type": "cutout"
+}

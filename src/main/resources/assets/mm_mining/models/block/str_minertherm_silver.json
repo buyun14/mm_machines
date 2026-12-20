@@ -1,0 +1,9 @@
+{
+  "parent": "mm_mining:custom/str_minertherm_silver",
+  "textures": {
+    "all": "mm_mining:block/icon_minertherm_silver",
+    "particle": "mm_mining:block/icon_minertherm_silver",
+    "0": "mm_mining:block/str_minertherm_silver"
+  },
+  "render_type": "cutout"
+}

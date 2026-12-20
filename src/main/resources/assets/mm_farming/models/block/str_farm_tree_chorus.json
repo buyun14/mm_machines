@@ -1,0 +1,9 @@
+{
+  "parent": "mm_farming:custom/str_farm_tree_chorus",
+  "textures": {
+    "all": "mm_farming:block/icon_farm_tree_chorus",
+    "particle": "mm_farming:block/icon_farm_tree_chorus",
+    "0": "mm_farming:block/str_farm_tree_chorus"
+  },
+  "render_type": "cutout"
+}

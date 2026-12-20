@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "mm_grinding:block/str_grinder_mobtherm_basalz"
+    },
+    "facing=east": {
+      "model": "mm_grinding:block/str_grinder_mobtherm_basalz",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "mm_grinding:block/str_grinder_mobtherm_basalz",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "mm_grinding:block/str_grinder_mobtherm_basalz",
+      "y": 270
+    }
+  }
+}

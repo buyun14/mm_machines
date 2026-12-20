@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "mm_mining:block/str_minermek_tin"
+    },
+    "facing=east": {
+      "model": "mm_mining:block/str_minermek_tin",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "mm_mining:block/str_minermek_tin",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "mm_mining:block/str_minermek_tin",
+      "y": 270
+    }
+  }
+}

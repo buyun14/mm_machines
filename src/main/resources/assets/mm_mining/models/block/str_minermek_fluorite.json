@@ -1,0 +1,9 @@
+{
+  "parent": "mm_mining:custom/str_minermek_fluorite",
+  "textures": {
+    "all": "mm_mining:block/icon_minermek_fluorite",
+    "particle": "mm_mining:block/icon_minermek_fluorite",
+    "0": "mm_mining:block/str_minermek_fluorite"
+  },
+  "render_type": "cutout"
+}

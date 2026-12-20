@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "mm_mining:block/str_ore_smelter"
+    },
+    "facing=east": {
+      "model": "mm_mining:block/str_ore_smelter",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "mm_mining:block/str_ore_smelter",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "mm_mining:block/str_ore_smelter",
+      "y": 270
+    }
+  }
+}

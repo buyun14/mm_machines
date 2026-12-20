@@ -1,0 +1,9 @@
+{
+  "parent": "mm_mining:custom/str_minertherm_apatite",
+  "textures": {
+    "all": "mm_mining:block/icon_minertherm_apatite",
+    "particle": "mm_mining:block/icon_minertherm_apatite",
+    "0": "mm_mining:block/str_minertherm_apatite"
+  },
+  "render_type": "cutout"
+}

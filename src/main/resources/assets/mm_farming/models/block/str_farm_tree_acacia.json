@@ -1,0 +1,9 @@
+{
+  "parent": "mm_farming:custom/str_farm_tree_acacia",
+  "textures": {
+    "all": "mm_farming:block/icon_farm_tree_acacia",
+    "particle": "mm_farming:block/icon_farm_tree_acacia",
+    "0": "mm_farming:block/str_farm_tree_acacia"
+  },
+  "render_type": "cutout"
+}

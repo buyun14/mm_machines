@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "mm_farming:block/str_farm_plant_sugar_cane"
+    },
+    "facing=east": {
+      "model": "mm_farming:block/str_farm_plant_sugar_cane",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "mm_farming:block/str_farm_plant_sugar_cane",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "mm_farming:block/str_farm_plant_sugar_cane",
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "cde",
+    "afa"
+  ],
+  "key": {
+    "a": "minecraft:short_grass",
+    "b": "minecraft:feather",
+    "c": "minecraft:rotten_flesh",
+    "d": "minecraft:glass_bottle",
+    "e": "minecraft:string",
+    "f": "minecraft:gunpowder"
+  },
+  "result": {
+    "id": "mm_grinding:item_growth_potion_world",
+    "count": 1
+  }
+}

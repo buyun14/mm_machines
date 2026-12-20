@@ -1,0 +1,9 @@
+{
+  "parent": "mm_farming:custom/str_farm_plantfd_onion",
+  "textures": {
+    "all": "mm_farming:block/icon_farm_plantfd_onion",
+    "particle": "mm_farming:block/icon_farm_plantfd_onion",
+    "0": "mm_farming:block/str_farm_plantfd_onion"
+  },
+  "render_type": "cutout"
+}

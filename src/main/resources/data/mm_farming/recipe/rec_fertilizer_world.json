@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "abc",
+    "bdb",
+    "ebf"
+  ],
+  "key": {
+    "a": "minecraft:wheat",
+    "b": "minecraft:bone_meal",
+    "c": "minecraft:potato",
+    "d": "minecraft:apple",
+    "e": "minecraft:carrot",
+    "f": "minecraft:beetroot"
+  },
+  "result": {
+    "id": "mm_farming:item_fertilizer_world",
+    "count": 1
+  }
+}

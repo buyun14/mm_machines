@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "cdc",
+    "efe"
+  ],
+  "key": {
+    "a": "mm_mining:item_ancient_shard_big",
+    "b": "minecraft:nether_star",
+    "c": "minecraft:iron_block",
+    "d": "minecraft:lapis_block",
+    "e": "minecraft:netherite_block",
+    "f": "minecraft:blast_furnace"
+  },
+  "result": {
+    "id": "mm_mining:str_mining_machine_digital",
+    "count": 1
+  }
+}

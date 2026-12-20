@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "mm_grinding:block/str_grinder_mob_sheep"
+    },
+    "facing=east": {
+      "model": "mm_grinding:block/str_grinder_mob_sheep",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "mm_grinding:block/str_grinder_mob_sheep",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "mm_grinding:block/str_grinder_mob_sheep",
+      "y": 270
+    }
+  }
+}

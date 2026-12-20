@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "mm_grinding:block/str_grinder_mob_zombie"
+    },
+    "facing=east": {
+      "model": "mm_grinding:block/str_grinder_mob_zombie",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "mm_grinding:block/str_grinder_mob_zombie",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "mm_grinding:block/str_grinder_mob_zombie",
+      "y": 270
+    }
+  }
+}

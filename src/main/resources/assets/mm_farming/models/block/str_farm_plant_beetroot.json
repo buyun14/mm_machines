@@ -1,0 +1,9 @@
+{
+  "parent": "mm_farming:custom/str_farm_plant_beetroot",
+  "textures": {
+    "all": "mm_farming:block/icon_farm_plant_beetroot",
+    "particle": "mm_farming:block/icon_farm_plant_beetroot",
+    "0": "mm_farming:block/str_farm_plant_beetroot"
+  },
+  "render_type": "cutout"
+}

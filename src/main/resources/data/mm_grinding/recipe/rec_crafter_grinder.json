@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "aba",
+    "cdc",
+    "cec"
+  ],
+  "key": {
+    "a": "minecraft:iron_ingot",
+    "b": "mm_grinding:item_mob_catcher",
+    "c": "minecraft:oak_planks",
+    "d": "minecraft:crafting_table",
+    "e": "minecraft:chest"
+  },
+  "result": {
+    "id": "mm_grinding:block_crafter_grinder",
+    "count": 1
+  }
+}

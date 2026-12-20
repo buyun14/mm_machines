@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "mm_mining:block/str_miner_coal"
+    },
+    "facing=east": {
+      "model": "mm_mining:block/str_miner_coal",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "mm_mining:block/str_miner_coal",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "mm_mining:block/str_miner_coal",
+      "y": 270
+    }
+  }
+}

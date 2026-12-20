@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "mm_grinding:block/str_grinder_mob_golem_iron"
+    },
+    "facing=east": {
+      "model": "mm_grinding:block/str_grinder_mob_golem_iron",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "mm_grinding:block/str_grinder_mob_golem_iron",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "mm_grinding:block/str_grinder_mob_golem_iron",
+      "y": 270
+    }
+  }
+}

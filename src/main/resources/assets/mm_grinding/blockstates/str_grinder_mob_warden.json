@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "mm_grinding:block/str_grinder_mob_warden"
+    },
+    "facing=east": {
+      "model": "mm_grinding:block/str_grinder_mob_warden",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "mm_grinding:block/str_grinder_mob_warden",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "mm_grinding:block/str_grinder_mob_warden",
+      "y": 270
+    }
+  }
+}

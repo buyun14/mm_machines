@@ -1,0 +1,9 @@
+{
+  "parent": "mm_mining:custom/str_mining_machine_vertical",
+  "textures": {
+    "all": "mm_mining:block/icon_mining_machine_vertical",
+    "particle": "mm_mining:block/icon_mining_machine_vertical",
+    "2": "mm_mining:block/str_mining_machine_vertical"
+  },
+  "render_type": "cutout"
+}

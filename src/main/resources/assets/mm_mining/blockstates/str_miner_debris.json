@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "mm_mining:block/str_miner_debris"
+    },
+    "facing=east": {
+      "model": "mm_mining:block/str_miner_debris",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "mm_mining:block/str_miner_debris",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "mm_mining:block/str_miner_debris",
+      "y": 270
+    }
+  }
+}

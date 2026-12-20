@@ -1,0 +1,9 @@
+{
+  "parent": "mm_farming:custom/str_farm_tree_dark_oak",
+  "textures": {
+    "all": "mm_farming:block/icon_farm_tree_dark_oak",
+    "particle": "mm_farming:block/icon_farm_tree_dark_oak",
+    "0": "mm_farming:block/str_farm_tree_dark_oak"
+  },
+  "render_type": "cutout"
+}
