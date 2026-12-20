@@ -9,7 +9,12 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemUtils;
+import net.minecraft.world.entity.boss.enderdragon.EnderDragonPart;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 
+@EventBusSubscriber(modid = Machines.ID)
 final class Catcher extends Item {
     private static final Map<String, String> ALIASES = Map.of("iron_golem", "golem_iron", "snow_golem", "golem_snow",
             "elder_guardian", "guardian_elder", "wither_skeleton", "skeleton_wither", "glow_squid", "squid_glow",
@@ -23,6 +28,18 @@ final class Catcher extends Item {
             if (entry.getValue().equals(mob)) mob = entry.getKey();
         }
         return mob + "_spawn_egg";
+    }
+
+    // The dragon is targeted through its hitboxes, which are not LivingEntity instances.
+    @SubscribeEvent
+    public static void sampleDragon(PlayerInteractEvent.EntityInteract event) {
+        if (event.getTarget() instanceof EnderDragonPart part && event.getItemStack().getItem() instanceof Catcher catcher) {
+            var result = catcher.interactLivingEntity(event.getItemStack(), event.getEntity(), part.getParent(), event.getHand());
+            if (result.consumesAction()) {
+                event.setCancellationResult(result);
+                event.setCanceled(true);
+            }
+        }
     }
 
     @Override

@@ -13,7 +13,7 @@ neoForge {
             programArgument '--nogui'
             if (project.hasProperty('smoke')) {
                 gameDirectory = file('build/smoke')
-                programArguments.addAll('--serverId', 'smoke', '--port', '0')
+                programArguments.addAll('--serverId', 'smoke', '--port', '0', '--world', project.hasProperty('mekanismJar') ? 'mekanism' : 'vanilla')
             }
         }
         client { client() }

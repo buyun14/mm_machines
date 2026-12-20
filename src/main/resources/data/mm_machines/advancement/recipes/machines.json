@@ -1,0 +1,54 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "workbench": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:crafting_table"
+          }
+        ]
+      }
+    }
+  },
+  "rewards": {
+    "recipes": [
+      "mm_farming:rec_crafter_farm",
+      "mm_farming:rec_fertilizer_ender",
+      "mm_farming:rec_fertilizer_nether",
+      "mm_farming:rec_fertilizer_world",
+      "mm_farming:rec_upgrade_speed_ender",
+      "mm_farming:rec_upgrade_speed_nether",
+      "mm_farming:rec_upgrade_speed_world",
+      "mm_grinding:essence_big",
+      "mm_grinding:essence_medium",
+      "mm_grinding:essence_small",
+      "mm_grinding:rec_crafter_grinder",
+      "mm_grinding:rec_egg_crafter",
+      "mm_grinding:rec_growth_potion_ender",
+      "mm_grinding:rec_growth_potion_nether",
+      "mm_grinding:rec_growth_potion_world",
+      "mm_grinding:rec_mob_catcher",
+      "mm_grinding:rec_upgrade_speed_ender",
+      "mm_grinding:rec_upgrade_speed_nether",
+      "mm_grinding:rec_upgrade_speed_world",
+      "mm_mining:ancient_shard_big",
+      "mm_mining:ancient_shard_medium",
+      "mm_mining:ancient_shard_small",
+      "mm_mining:rec_crafter_miner",
+      "mm_mining:rec_crusher",
+      "mm_mining:rec_lantern_ender",
+      "mm_mining:rec_lantern_nether",
+      "mm_mining:rec_lantern_world",
+      "mm_mining:rec_mining_machine_digital",
+      "mm_mining:rec_mining_machine_horizontal",
+      "mm_mining:rec_mining_machine_tunnel",
+      "mm_mining:rec_mining_machine_vertical",
+      "mm_mining:rec_ore_smelter",
+      "mm_mining:rec_upgrade_speed_ender",
+      "mm_mining:rec_upgrade_speed_nether",
+      "mm_mining:rec_upgrade_speed_world"
+    ]
+  }
+}

@@ -8,7 +8,13 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.monster.zombie.Zombie;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.common.util.FakePlayerFactory;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -42,12 +48,79 @@ public final class ServerSmoke {
         return entity;
     }
 
+    private static void verifyPlacement(ServerLevel level) {
+        var player = FakePlayerFactory.getMinecraft(level);
+        var stack = new ItemStack(Production.item("mm_farming:str_farm_tree_oak"));
+        var item = (MachineItem) stack.getItem();
+        var floor = POS.below(2);
+        level.setBlockAndUpdate(floor, Blocks.STONE.defaultBlockState());
+        var context = new BlockPlaceContext(player, InteractionHand.MAIN_HAND, stack,
+                new BlockHitResult(Vec3.atCenterOf(floor), Direction.UP, floor, false));
+        level.setBlockAndUpdate(POS.east(), Blocks.GLASS.defaultBlockState());
+        check(item.updatePlacementContext(context) == null, "overlap");
+        level.removeBlock(POS.east(), false);
+        check(item.place(context).consumesAction(), "place tree farm");
+        check(level.getBlockEntity(POS) instanceof MachineEntity, "center");
+        level.removeBlock(floor, false);
+        level.removeBlock(POS, false);
+        check(level.getBlockState(POS.east().above()).isAir(), "shell cleanup");
+    }
+
+    private static void verifyCatalog(ServerLevel level) {
+        int checked = 0;
+        for (var line : Machines.lines("production.txt")) {
+            var parts = line.split(" +");
+            var prefix = parts[2].split(":")[0];
+            var sample = Production.item(parts[1]);
+            if (sample == null || parts[4].startsWith("thermal:") && !ModList.get().isLoaded("thermal")) continue;
+            String crafter = switch (prefix) {
+                case "mm_farming" -> "block_crafter_farm";
+                case "mm_grinding" -> "block_crafter_grinder";
+                default -> "block_crafter_miner";
+            };
+            var block = BuiltInRegistries.BLOCK.getValue(Identifier.parse(prefix + ":" + crafter));
+            var assembler = new MachineEntity(POS, block.defaultBlockState());
+            assembler.setLevel(level);
+            assembler.setItem(0, new ItemStack(sample));
+            assembler.setItem(1, new ItemStack(Production.item(parts[2])));
+            var plan = Production.plan(level, assembler);
+            check(plan != null && plan.output().getFirst().is(Production.item(prefix + ":" + parts[0])), parts[0]);
+            var machine = place(level, prefix + ":" + parts[0]);
+            machine.setItem(0, new ItemStack(Production.item(prefix + ":item_upgrade_speed_creative")));
+            machine.runCycle(level);
+            check(machine.signal() > 0, "production " + parts[0]);
+            machine.clearContent();
+            checked++;
+        }
+        check(checked >= 70, "catalog coverage " + checked);
+        level.removeBlock(POS, false);
+    }
+
+    private static void verifyEgg(ServerLevel level) {
+        var player = FakePlayerFactory.getMinecraft(level);
+        var catcher = new ItemStack(Production.item("mm_grinding:item_mob_catcher"));
+        var zombie = new Zombie(level);
+        player.setItemInHand(InteractionHand.MAIN_HAND, catcher);
+        catcher.interactLivingEntity(player, zombie, InteractionHand.MAIN_HAND);
+        check(zombie.isAlive() && player.getMainHandItem().is(Production.item("mm_grinding:item_mob_catcher_zombie")), "catcher");
+        var eggs = place(level, "mm_grinding:str_egg_crafter");
+        eggs.setItem(0, player.getMainHandItem().copy());
+        player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+        eggs.setItem(1, new ItemStack(Production.item("mm_grinding:item_essence_big")));
+        eggs.setItem(2, new ItemStack(Items.COAL));
+        for (int i = 0; i < 10; i++) eggs.runCycle(level);
+        check(eggs.getItem(9).is(Items.ZOMBIE_SPAWN_EGG), "spawn egg");
+    }
+
     @SubscribeEvent
     public static void run(ServerStartedEvent event) throws IOException {
         var level = event.getServer().overworld();
         var count = level.recipeAccess().getRecipes().stream()
                 .filter(r -> r.id().identifier().getNamespace().startsWith("mm_")).count();
         check(count == 35, "recipe count " + count);
+        verifyPlacement(level);
+        verifyCatalog(level);
+        verifyEgg(level);
         var farm = place(level, "mm_farming:str_farm_plant_wheat");
         var side = POS.east().below();
         var port = level.getCapability(Capabilities.Item.BLOCK, side, Direction.EAST);
