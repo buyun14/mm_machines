@@ -38,7 +38,7 @@ final class MachineEntity extends BaseContainerBlockEntity implements WorldlyCon
     private int lastSignal;
 
     enum Status {
-        IDLE, WORKING, FULL, PAUSED, UNPOWERED, FINISHED;
+        IDLE, WORKING, FULL, PAUSED, UNPOWERED, FINISHED, SCANNING;
         Component label() {
             return Component.translatable("mm." + name().toLowerCase(java.util.Locale.ROOT));
         }
@@ -113,7 +113,11 @@ final class MachineEntity extends BaseContainerBlockEntity implements WorldlyCon
     @Override public int[] getSlotsForFace(Direction side) { return side == Direction.DOWN ? OUTPUT : ALL; }
     @Override public boolean canPlaceItem(int slot, ItemStack stack) { return slot < INPUTS; }
     @Override public boolean canPlaceItemThroughFace(int slot, ItemStack stack, Direction side) {
-        return side != Direction.DOWN && canPlaceItem(slot, stack);
+        if (side == Direction.DOWN || !canPlaceItem(slot, stack)) return false;
+        if (stack.is(Items.COAL) || stack.is(Items.CHARCOAL) || stack.is(Items.COAL_BLOCK)) return true;
+        var id = BuiltInRegistries.ITEM.getKey(stack.getItem());
+        if (id.getNamespace().equals(family()) && id.getPath().startsWith("item_upgrade_speed_")) return true;
+        return Production.accepts(this, stack);
     }
     @Override public boolean canTakeItemThroughFace(int slot, ItemStack stack, Direction side) { return slot >= INPUTS; }
 
@@ -219,25 +223,25 @@ final class MachineEntity extends BaseContainerBlockEntity implements WorldlyCon
                 return;
             }
         }
-        boolean quarry = block().name.startsWith("str_mining_machine");
+        var quarry = Quarry.forMachine(block().name);
         Quarry.Target target = null;
         Production.Job job;
-        if (quarry) {
+        if (quarry != null) {
             if (find(Items.DIAMOND_PICKAXE) < 0) {
                 status = Status.IDLE;
                 return;
             }
-            if (Quarry.finished(level, this)) {
+            if (quarry.finished(level, this)) {
                 status = Status.FINISHED;
                 return;
             }
-            target = Quarry.scan(level, this);
+            target = quarry.scan(level, this);
             job = target == null ? null : new Production.Job(target.drops());
         } else {
             job = Production.plan(level, this);
         }
         if (job == null) {
-            status = Status.IDLE;
+            status = quarry == null ? Status.IDLE : Status.SCANNING;
             return;
         }
         var result = simulate(job.output());
@@ -257,7 +261,9 @@ final class MachineEntity extends BaseContainerBlockEntity implements WorldlyCon
         level.blockEntityChanged(worldPosition);
         if (progress < duration) return;
         progress = 0;
-        if (target != null && !target.breakBlock(level, this)) return;
+        if (target != null) {
+            if (!target.breakBlock(level, this) || isRemoved()) return;
+        }
         for (int slot : job.inputs()) removeItem(slot, 1);
         for (int i = 0; i < result.length; i++) inventory.set(OUTPUT[i], result[i]);
         setChanged();

@@ -11,6 +11,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.neoforged.neoforge.common.Tags;
@@ -18,6 +19,7 @@ import net.neoforged.neoforge.common.Tags;
 record Production(String name, Item sample, Item catalyst, int ticks, List<ItemStack> products) {
     private static final Map<String, Production> MACHINES = new HashMap<>();
     private static final Map<Item, Production> SAMPLES = new HashMap<>();
+    private static final Map<Item, String> CATALYSTS = new HashMap<>();
 
     // Resolve after registry freeze so absent integrations cannot turn into air recipes.
     static {
@@ -30,6 +32,7 @@ record Production(String name, Item sample, Item catalyst, int ticks, List<ItemS
             var recipe = new Production(row[0], sample, catalyst, Integer.parseInt(row[3]) * 20, drops);
             MACHINES.put(row[0], recipe);
             SAMPLES.put(sample, recipe);
+            CATALYSTS.put(catalyst, Identifier.parse(row[2]).getNamespace());
         }
     }
 
@@ -64,6 +67,32 @@ record Production(String name, Item sample, Item catalyst, int ticks, List<ItemS
         }
     }
 
+    static boolean accepts(MachineEntity machine, ItemStack input) {
+        String name = machine.block().name;
+        Item material = input.getItem();
+        if (name.startsWith("block_crafter")) {
+            var sample = SAMPLES.get(material);
+            if (sample != null && item(machine.family() + ":" + sample.name) != null) return true;
+            return machine.family().equals(CATALYSTS.get(material));
+        }
+        if (Quarry.forMachine(name) != null) return material == Items.DIAMOND_PICKAXE;
+        return switch (name) {
+            case "str_crusher" -> !Crushing.result(input).isEmpty();
+            case "str_ore_smelter" -> smeltable(input);
+            case "str_egg_crafter" -> material == item("mm_grinding:item_essence_big") || eggFor(input) != null;
+            default -> false;
+        };
+    }
+
+    private static boolean smeltable(ItemStack input) {
+        return input.is(Tags.BlockItems.ORES.item()) || input.is(Tags.Items.RAW_MATERIALS);
+    }
+
+    private static Item eggFor(ItemStack sample) {
+        String id = BuiltInRegistries.ITEM.getKey(sample.getItem()).toString();
+        return id.startsWith("mm_grinding:item_mob_catcher_") ? item(Catcher.egg(id)) : null;
+    }
+
     static int duration(String name) {
         var recipe = MACHINES.get(name);
         return recipe == null ? 100 : recipe.ticks;
@@ -85,15 +114,14 @@ record Production(String name, Item sample, Item catalyst, int ticks, List<ItemS
                 int catalyst = machine.find(recipe.catalyst);
                 if (target != null && catalyst >= 0) return new Job(List.of(new ItemStack(target)), slot, catalyst);
             } else if (name.equals("str_egg_crafter")) {
-                String id = BuiltInRegistries.ITEM.getKey(input.getItem()).toString();
                 int essence = machine.find(item("mm_grinding:item_essence_big"));
-                if (essence < 0 || !id.startsWith("mm_grinding:item_mob_catcher_")) continue;
-                var egg = item(Catcher.egg(id));
+                if (essence < 0) continue;
+                var egg = eggFor(input);
                 if (egg != null) return new Job(List.of(new ItemStack(egg)), slot, essence);
             } else if (name.equals("str_crusher")) {
                 var crushed = Crushing.result(input);
                 if (!crushed.isEmpty()) return new Job(List.of(crushed), slot);
-            } else if (name.equals("str_ore_smelter") && (input.is(Tags.BlockItems.ORES.item()) || input.is(Tags.Items.RAW_MATERIALS))) {
+            } else if (name.equals("str_ore_smelter") && smeltable(input)) {
                 var single = new SingleRecipeInput(input.copyWithCount(1));
                 var recipe = level.recipeAccess().getRecipeFor(RecipeType.SMELTING, single, level);
                 if (recipe.isPresent()) {

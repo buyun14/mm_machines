@@ -15,7 +15,29 @@ import net.neoforged.neoforge.common.CommonHooks;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.util.FakePlayerFactory;
 
-final class Quarry {
+enum Quarry {
+    TUNNEL(3, false), HORIZONTAL(9, false), VERTICAL(3, true), DIGITAL(15, true);
+
+    private final int width;
+    private final boolean down;
+    private final int layer;
+
+    Quarry(int width, boolean down) {
+        this.width = width;
+        this.down = down;
+        this.layer = width * (down ? width : 3);
+    }
+
+    static Quarry forMachine(String name) {
+        return switch (name) {
+            case "str_mining_machine_tunnel" -> TUNNEL;
+            case "str_mining_machine_horizontal" -> HORIZONTAL;
+            case "str_mining_machine_vertical" -> VERTICAL;
+            case "str_mining_machine_digital" -> DIGITAL;
+            default -> null;
+        };
+    }
+
     record Target(BlockPos pos, BlockState state, List<ItemStack> drops) {
         boolean breakBlock(ServerLevel level, MachineEntity machine) {
             var player = FakePlayerFactory.getMinecraft(level);
@@ -26,34 +48,28 @@ final class Quarry {
         }
     }
 
-    static boolean finished(ServerLevel level, MachineEntity machine) {
-        int depth = machine.getBlockPos().getY() - level.getMinY() - 1;
-        return machine.cursor >= switch (machine.block().name) {
-            case "str_mining_machine_digital" -> 225 * depth;
-            case "str_mining_machine_vertical" -> 9 * depth;
-            case "str_mining_machine_horizontal" -> 27 * 64;
-            default -> 9 * 64;
-        };
+    boolean finished(ServerLevel level, MachineEntity machine) {
+        int depth = down ? machine.getBlockPos().getY() - level.getMinY() - 1 : 64;
+        return machine.cursor >= layer * depth;
     }
 
-    static Target scan(ServerLevel level, MachineEntity machine) {
+    Target scan(ServerLevel level, MachineEntity machine) {
         var origin = machine.getBlockPos();
         var facing = machine.getBlockState().getValue(BlockStateProperties.HORIZONTAL_FACING);
-        var name = machine.block().name;
-        boolean digital = name.endsWith("_digital");
-        int width = digital ? 15 : name.endsWith("_horizontal") ? 9 : 3;
-        boolean down = digital || name.endsWith("_vertical");
-        int layer = width * (down ? width : 3);
-
+        // Bound the work per cycle even over a deep cave or a depleted region.
         for (int i = 0; i < 32 && !finished(level, machine); i++) {
-            int index = machine.cursor;
-            var pos = locate(origin, facing, down, width, layer, index);
+            var pos = locate(origin, facing, machine.cursor);
+            if (!level.isInsideBuildHeight(pos)) {
+                machine.cursor++;
+                level.blockEntityChanged(origin);
+                continue;
+            }
             if (!level.isLoaded(pos)) return null;
             var state = level.getBlockState(pos);
             boolean ore = state.is(Tags.BlockItems.ORES.block()) || state.is(BlockTags.ORES);
             boolean rock = state.is(BlockTags.BASE_STONE_OVERWORLD) || state.is(BlockTags.BASE_STONE_NETHER)
                     || state.is(BlockTags.DIRT) || state.is(BlockTags.SAND);
-            if ((ore || !digital && rock) && !state.hasBlockEntity() && state.getDestroySpeed(level, pos) >= 0
+            if ((ore || this != DIGITAL && rock) && !state.hasBlockEntity() && state.getDestroySpeed(level, pos) >= 0
                     && level.getWorldBorder().isWithinBounds(pos) && state.getFluidState().isEmpty()) {
                 var drops = Block.getDrops(state, level, pos, null, null, new ItemStack(Items.DIAMOND_PICKAXE));
                 if (!drops.isEmpty()) return new Target(pos, state, drops);
@@ -64,7 +80,7 @@ final class Quarry {
         return null;
     }
 
-    static BlockPos locate(BlockPos origin, Direction facing, boolean down, int width, int layer, int index) {
+    BlockPos locate(BlockPos origin, Direction facing, int index) {
         int x = index % width - width / 2;
         int y = index % layer / width;
         int depth = 2 + index / layer;

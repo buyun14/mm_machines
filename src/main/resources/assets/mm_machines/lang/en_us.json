@@ -21,5 +21,6 @@
   "mm.input": "Inputs · fuel · speed upgrade",
   "mm.output": "Products",
   "mm.finished": "Area complete",
-  "mm.sample": "Use on a mob to take a nonlethal sample."
+  "mm.sample": "Use on a mob to take a nonlethal sample.",
+  "mm.scanning": "Scanning / waiting"
 }

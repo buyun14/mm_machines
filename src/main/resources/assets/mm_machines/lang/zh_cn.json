@@ -21,5 +21,6 @@
   "mm.input": "投入 · 燃料 · 速度升级",
   "mm.output": "产出",
   "mm.finished": "作业区域完成",
-  "mm.sample": "对生物使用，采集样本并保留生物"
+  "mm.sample": "对生物使用，采集样本并保留生物",
+  "mm.scanning": "扫描中或等待区块"
 }

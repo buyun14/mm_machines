@@ -24,6 +24,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.event.server.ServerStartedEvent;
+import net.neoforged.neoforge.event.level.block.BreakBlockEvent;
 import net.neoforged.neoforge.transfer.item.ItemResource;
 import net.neoforged.neoforge.transfer.transaction.Transaction;
 
@@ -112,6 +113,46 @@ public final class ServerSmoke {
         check(eggs.getItem(9).is(Items.ZOMBIE_SPAWN_EGG), "spawn egg");
     }
 
+    private static final BlockPos PROTECTED = POS.below(2).north().west();
+
+    @SubscribeEvent
+    public static void protect(BreakBlockEvent event) {
+        if (event.getPos().equals(PROTECTED)) event.setCanceled(true);
+    }
+
+    private static void verifyQuarries(ServerLevel level) {
+        for (var mode : Quarry.values()) {
+            String id = "mm_mining:str_mining_machine_" + mode.name().toLowerCase(java.util.Locale.ROOT);
+            var machine = place(level, id);
+            var target = switch (mode) {
+                case TUNNEL -> POS.north(2);
+                case HORIZONTAL -> POS.north(2).west(4);
+                case VERTICAL -> POS.below(2);
+                case DIGITAL -> POS.below(2).north(7).west(6);
+            };
+            var first = target.west();
+            boolean digital = mode == Quarry.DIGITAL;
+            if (digital) level.setBlockAndUpdate(first, Blocks.STONE.defaultBlockState());
+            if (mode == Quarry.VERTICAL) level.setBlockAndUpdate(PROTECTED, Blocks.IRON_ORE.defaultBlockState());
+            level.setBlockAndUpdate(target, (digital ? Blocks.IRON_ORE : Blocks.STONE).defaultBlockState());
+            machine.setItem(1, new ItemStack(Items.COAL));
+            for (int i = 0; i < 10; i++) machine.runCycle(level);
+            check(!level.getBlockState(target).isAir(), "quarry interlock");
+            machine.setItem(0, new ItemStack(Items.DIAMOND_PICKAXE));
+            for (int i = 0; i < 20; i++) machine.runCycle(level);
+            check(level.getBlockState(target).isAir(), id);
+            check(machine.getItem(9).is(digital ? Items.RAW_IRON : Items.COBBLESTONE), "output " + id);
+            if (digital) {
+                check(level.getBlockState(first).is(Blocks.STONE), "ore filter");
+                level.removeBlock(first, false);
+            }
+            if (mode == Quarry.VERTICAL) {
+                check(level.getBlockState(PROTECTED).is(Blocks.IRON_ORE), "canceled break");
+                level.removeBlock(PROTECTED, false);
+            }
+        }
+    }
+
     @SubscribeEvent
     public static void run(ServerStartedEvent event) throws IOException {
         var level = event.getServer().overworld();
@@ -127,6 +168,7 @@ public final class ServerSmoke {
         var power = level.getCapability(Capabilities.Energy.BLOCK, side, Direction.EAST);
         try (var tx = Transaction.openRoot()) {
             check(port.insert(0, ItemResource.of(Items.COAL), 1, tx) == 1, "coal insert");
+            check(port.insert(1, ItemResource.of(Items.STONE), 1, tx) == 0, "irrelevant input");
             check(port.insert(9, ItemResource.of(Items.COAL), 1, tx) == 0, "output locked");
         }
         check(farm.isEmpty(), "rolled back");
@@ -184,13 +226,7 @@ public final class ServerSmoke {
         smelter.setItem(1, new ItemStack(Items.COAL));
         for (int i = 0; i < 10; i++) smelter.runCycle(level);
         check(smelter.getItem(9).is(Items.IRON_INGOT), "smelting");
-        var quarry = place(level, "mm_mining:str_mining_machine_vertical");
-        var rock = POS.below(2);
-        level.setBlockAndUpdate(rock, Blocks.STONE.defaultBlockState());
-        quarry.setItem(0, new ItemStack(Items.DIAMOND_PICKAXE));
-        quarry.setItem(1, new ItemStack(Items.COAL));
-        for (int i = 0; i < 10; i++) quarry.runCycle(level);
-        check(level.getBlockState(rock).isAir() && quarry.getItem(9).is(Items.COBBLESTONE), "quarry");
+        verifyQuarries(level);
         level.removeBlock(POS, false);
         Files.writeString(Path.of("passed.txt"), "OK");
         event.getServer().halt(false);
