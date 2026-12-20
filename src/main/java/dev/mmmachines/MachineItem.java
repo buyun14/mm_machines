@@ -1,15 +1,15 @@
 package dev.mmmachines;
 
-import java.util.function.Consumer;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.BlockItem;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.phys.shapes.CollisionContext;
 
+@EventBusSubscriber(modid = Machines.ID)
 final class MachineItem extends BlockItem {
     private final MachineBlock machine;
 
@@ -39,11 +39,15 @@ final class MachineItem extends BlockItem {
         return Component.translatable("mm.space", machine.radius * 2 + 1, machine.height);
     }
 
-    @Override
-    public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display,
-                                Consumer<Component> text, TooltipFlag flag) {
-        if (machine.height > 1) text.accept(dimensions());
-        Production.describe(machine.name, text);
-        text.accept(Component.translatable("mm.rows"));
+    @SubscribeEvent
+    public static void tooltips(ItemTooltipEvent event) {
+        var item = event.getItemStack().getItem();
+        var text = event.getToolTip();
+        if (item instanceof Catcher) text.add(Component.translatable("mm.sample"));
+        if (item instanceof MachineItem placed) {
+            if (placed.machine.height > 1) text.add(placed.dimensions());
+            Production.describe(placed.machine.name, text::add);
+            text.add(Component.translatable("mm.rows"));
+        }
     }
 }

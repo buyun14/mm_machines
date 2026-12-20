@@ -11,6 +11,8 @@ import java.util.Objects;
 import java.util.function.Supplier;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.flag.FeatureFlags;
+import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -27,6 +29,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 public final class Machines {
     static final String ID = "mm_machines";
     private static final List<Supplier<? extends Block>> CORES = new ArrayList<>();
+    static Supplier<MenuType<MachineMenu>> menu;
     static Supplier<PartBlock> part;
     static Supplier<BlockEntityType<MachineEntity>> type;
 
@@ -35,6 +38,9 @@ public final class Machines {
         part = blocks.registerBlock("part", PartBlock::new, p -> p.strength(3).noOcclusion()
                 .noLootTable().pushReaction(PushReaction.IMMOVEABLE));
         blocks.register(bus);
+        var menus = DeferredRegister.create(Registries.MENU, ID);
+        menu = menus.register("machine", () -> new MenuType<>(MachineMenu::new, FeatureFlags.VANILLA_SET));
+        menus.register(bus);
         var tabs = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, ID);
         for (String family : List.of("mm_farming", "mm_grinding", "mm_mining")) {
             var items = registerFamily(bus, family);

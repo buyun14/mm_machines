@@ -14,7 +14,7 @@ import net.minecraft.world.WorldlyContainer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
-import net.minecraft.world.inventory.ChestMenu;
+import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -35,7 +35,27 @@ final class MachineEntity extends BaseContainerBlockEntity implements WorldlyCon
     private int progress;
     private int fuel;
     int cursor;
-    private String status = "idle";
+    enum Status {
+        IDLE, WORKING, FULL, PAUSED, UNPOWERED, FINISHED;
+        Component label() {
+            return Component.translatable("mm." + name().toLowerCase(java.util.Locale.ROOT));
+        }
+    }
+
+    private Status status = Status.IDLE;
+    private final ContainerData display = new ContainerData() {
+        @Override public int getCount() { return MachineMenu.FIELDS; }
+        @Override public void set(int index, int value) {}
+        @Override public int get(int index) {
+            return switch (index) {
+                case 0 -> status.ordinal();
+                case 1 -> progress * 100 / Production.duration(block().name);
+                case 2 -> (int) power.getAmountAsLong() & 0xffff;
+                case 3 -> fuel / 10;
+                default -> throw new IndexOutOfBoundsException(index);
+            };
+        }
+    };
     final SimpleEnergyHandler power = new SimpleEnergyHandler(64000, 4000, 0) {
         @Override protected void onEnergyChanged(int previous) { setChanged(); }
     };
@@ -53,11 +73,11 @@ final class MachineEntity extends BaseContainerBlockEntity implements WorldlyCon
 
     @Override
     protected AbstractContainerMenu createMenu(int id, Inventory player) {
-        return ChestMenu.threeRows(id, player, this);
+        return new MachineMenu(id, player, this, display);
     }
 
     void open(Player player) {
-        player.sendOverlayMessage(Component.translatable("mm.status", Component.translatable("mm." + status),
+        player.sendOverlayMessage(Component.translatable("mm.status", status.label(),
                 progress * 100 / Production.duration(block().name), power.getAmountAsLong(), fuel));
         if (!player.isShiftKeyDown()) player.openMenu(this);
     }
@@ -169,7 +189,7 @@ final class MachineEntity extends BaseContainerBlockEntity implements WorldlyCon
 
     void runCycle(ServerLevel level) {
         if (level.hasNeighborSignal(worldPosition)) {
-            status = "paused";
+            status = Status.PAUSED;
             return;
         }
         boolean quarry = block().name.startsWith("str_mining_machine");
@@ -177,7 +197,7 @@ final class MachineEntity extends BaseContainerBlockEntity implements WorldlyCon
         Production.Job job;
         if (quarry) {
             if (find(Items.DIAMOND_PICKAXE) < 0) {
-                status = "idle";
+                status = Status.IDLE;
                 return;
             }
             target = Quarry.scan(level, this);
@@ -186,22 +206,22 @@ final class MachineEntity extends BaseContainerBlockEntity implements WorldlyCon
             job = Production.plan(level, this);
         }
         if (job == null) {
-            status = "idle";
+            status = Status.IDLE;
             return;
         }
         var result = simulate(job.output());
         if (result == null) {
-            status = "full";
+            status = Status.FULL;
             return;
         }
         int duration = Production.duration(block().name);
         int speed = speed();
         int work = Math.min(duration - progress, 10 * speed);
         if (speed < 1000 && !pay(work)) {
-            status = "unpowered";
+            status = Status.UNPOWERED;
             return;
         }
-        status = "working";
+        status = Status.WORKING;
         progress += work;
         setChanged();
         if (progress < duration) return;

@@ -12,10 +12,14 @@
   "mm.smelt": "Smelt ores and raw metals using furnace recipes.",
   "mm.missing": "Requires items from an optional mod.",
   "mm.status": "%s · %s%% · %s FE · Fuel %s FE",
-  "mm.idle": "Awaiting input or target",
-  "mm.paused": "Redstone paused",
+  "mm.idle": "Waiting for input",
+  "mm.paused": "Paused",
   "mm.full": "Output full",
   "mm.working": "Working",
-  "mm.unpowered": "Add coal or connect FE",
-  "mm.rows": "Top row: inputs, fuel, speed upgrade. Below: outputs."
+  "mm.unpowered": "Needs coal or FE",
+  "mm.rows": "Top row: inputs, fuel, speed upgrade. Below: outputs.",
+  "mm.input": "Inputs · fuel · speed upgrade",
+  "mm.output": "Products",
+  "mm.finished": "Area complete",
+  "mm.sample": "Use on a mob to take a nonlethal sample."
 }
