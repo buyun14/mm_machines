@@ -12,6 +12,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.HopperBlockEntity;
+import net.neoforged.fml.ModList;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.capabilities.Capabilities;
@@ -72,6 +74,10 @@ public final class ServerSmoke {
         farm.setItem(0, new ItemStack(Items.COAL));
         for (int i = 0; i < 25; i++) farm.runCycle(level);
         check(farm.getItem(0).is(Items.COAL) && farm.getItem(9).getCount() == 3, "secondary output full");
+        level.setBlockAndUpdate(side.below(), Blocks.HOPPER.defaultBlockState());
+        var hopper = (HopperBlockEntity) level.getBlockEntity(side.below());
+        check(HopperBlockEntity.suckInItems(level, hopper) && hopper.getItem(0).is(Items.WHEAT), "hopper");
+        level.removeBlock(side.below(), false);
         level.destroyBlock(side, true);
         for (var cell : farm.block().volume(POS)) check(level.getBlockState(cell).isAir(), "orphan at " + cell);
 
@@ -81,6 +87,16 @@ public final class ServerSmoke {
         crafter.setItem(2, new ItemStack(Items.CHARCOAL));
         for (int i = 0; i < 10; i++) crafter.runCycle(level);
         check(crafter.getItem(9).is(Production.item("mm_mining:str_miner_iron")), "iron miner recipe");
+        if (ModList.get().isLoaded("mekanism")) {
+            crafter.setItem(0, new ItemStack(Production.item("mekanism:block_raw_osmium")));
+            crafter.setItem(1, new ItemStack(Production.item("mm_mining:item_lantern_nether")));
+            for (int i = 0; i < 10; i++) crafter.runCycle(level);
+            check(crafter.getItem(10).is(Production.item("mm_mining:str_minermek_osmium")), "Mekanism crafter");
+            var miner = place(level, "mm_mining:str_minermek_osmium");
+            miner.setItem(0, new ItemStack(Production.item("mm_mining:item_upgrade_speed_creative")));
+            miner.runCycle(level);
+            check(miner.getItem(9).is(Production.item("mekanism:osmium_ore")), "Mekanism output");
+        }
         var grinder = place(level, "mm_grinding:str_grinder_mob_zombie");
         grinder.setItem(0, new ItemStack(Production.item("mm_grinding:item_upgrade_speed_creative")));
         grinder.runCycle(level);

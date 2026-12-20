@@ -35,6 +35,8 @@ final class MachineEntity extends BaseContainerBlockEntity implements WorldlyCon
     private int progress;
     private int fuel;
     int cursor;
+    private int lastSignal;
+
     enum Status {
         IDLE, WORKING, FULL, PAUSED, UNPOWERED, FINISHED;
         Component label() {
@@ -57,7 +59,9 @@ final class MachineEntity extends BaseContainerBlockEntity implements WorldlyCon
         }
     };
     final SimpleEnergyHandler power = new SimpleEnergyHandler(64000, 4000, 0) {
-        @Override protected void onEnergyChanged(int previous) { setChanged(); }
+        @Override protected void onEnergyChanged(int previous) {
+            if (level != null) level.blockEntityChanged(worldPosition);
+        }
     };
 
     MachineEntity(BlockPos pos, BlockState state) {
@@ -86,9 +90,9 @@ final class MachineEntity extends BaseContainerBlockEntity implements WorldlyCon
     protected void loadAdditional(ValueInput input) {
         super.loadAdditional(input);
         ContainerHelper.loadAllItems(input, inventory);
-        progress = input.getIntOr("progress", 0);
-        fuel = input.getIntOr("fuel", 0);
-        cursor = input.getIntOr("cursor", 0);
+        progress = Math.clamp(input.getIntOr("progress", 0), 0, Production.duration(block().name) - 1);
+        fuel = Math.clamp(input.getIntOr("fuel", 0), 0, 160000);
+        cursor = Math.max(0, input.getIntOr("cursor", 0));
         power.deserialize(input);
     }
 
@@ -113,6 +117,22 @@ final class MachineEntity extends BaseContainerBlockEntity implements WorldlyCon
     }
     @Override public boolean canTakeItemThroughFace(int slot, ItemStack stack, Direction side) { return slot >= INPUTS; }
 
+    @Override
+    public void setChanged() {
+        super.setChanged();
+        if (level instanceof ServerLevel server && !isRemoved()) {
+            int current = signal();
+            if (current != lastSignal) {
+                lastSignal = current;
+                for (var cell : block().volume(worldPosition)) {
+                    if (!cell.equals(worldPosition) && server.isLoaded(cell)) {
+                        server.updateNeighbourForOutputSignal(cell.immutable(), Machines.part.get());
+                    }
+                }
+            }
+        }
+    }
+
     int signal() {
         float filled = 0;
         for (int slot : OUTPUT) {
@@ -130,7 +150,7 @@ final class MachineEntity extends BaseContainerBlockEntity implements WorldlyCon
     // Build a complete new output row before consuming anything, including secondary drops.
     private ItemStack[] simulate(List<ItemStack> drops) {
         ItemStack[] result = new ItemStack[OUTPUT.length];
-        for (int i = 0; i < result.length; i++) result[i] = getItem(OUTPUT[i]).copy();
+        for (int i = 0; i < result.length; i++) result[i] = getItem(OUTPUT[i]);
         for (var stack : drops) {
             int left = stack.getCount();
             for (int pass = 0; pass < 2 && left > 0; pass++) {
@@ -172,7 +192,8 @@ final class MachineEntity extends BaseContainerBlockEntity implements WorldlyCon
         if (stored + fuel < cost) {
             int slot = find(Items.COAL);
             if (slot < 0) slot = find(Items.CHARCOAL);
-            if (slot < 0) slot = find(Items.COAL_BLOCK);
+            // A coal block is the sample for a coal miner. Never spend it as fuel in its crafter.
+            if (slot < 0 && !block().name.equals("block_crafter_miner")) slot = find(Items.COAL_BLOCK);
             if (slot < 0) return false;
             fuel += getItem(slot).is(Items.COAL_BLOCK) ? 160000 : 16000;
             removeItem(slot, 1);
@@ -188,9 +209,15 @@ final class MachineEntity extends BaseContainerBlockEntity implements WorldlyCon
     }
 
     void runCycle(ServerLevel level) {
-        if (level.hasNeighborSignal(worldPosition)) {
-            status = Status.PAUSED;
-            return;
+        for (var cell : block().volume(worldPosition)) {
+            if (!level.isLoaded(cell)) {
+                status = Status.IDLE;
+                return;
+            }
+            if (level.hasNeighborSignal(cell)) {
+                status = Status.PAUSED;
+                return;
+            }
         }
         boolean quarry = block().name.startsWith("str_mining_machine");
         Quarry.Target target = null;
@@ -198,6 +225,10 @@ final class MachineEntity extends BaseContainerBlockEntity implements WorldlyCon
         if (quarry) {
             if (find(Items.DIAMOND_PICKAXE) < 0) {
                 status = Status.IDLE;
+                return;
+            }
+            if (Quarry.finished(level, this)) {
+                status = Status.FINISHED;
                 return;
             }
             target = Quarry.scan(level, this);
@@ -223,7 +254,7 @@ final class MachineEntity extends BaseContainerBlockEntity implements WorldlyCon
         }
         status = Status.WORKING;
         progress += work;
-        setChanged();
+        level.blockEntityChanged(worldPosition);
         if (progress < duration) return;
         progress = 0;
         if (target != null && !target.breakBlock(level, this)) return;

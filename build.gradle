@@ -39,3 +39,7 @@ if (project.hasProperty('smoke')) {
         }
     }
 }
+
+if (project.hasProperty('mekanismJar')) {
+    dependencies { runtimeOnly files(project.property('mekanismJar')) }
+}

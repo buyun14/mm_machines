@@ -26,6 +26,16 @@ final class Quarry {
         }
     }
 
+    static boolean finished(ServerLevel level, MachineEntity machine) {
+        int depth = machine.getBlockPos().getY() - level.getMinY() - 1;
+        return machine.cursor >= switch (machine.block().name) {
+            case "str_mining_machine_digital" -> 225 * depth;
+            case "str_mining_machine_vertical" -> 9 * depth;
+            case "str_mining_machine_horizontal" -> 27 * 64;
+            default -> 9 * 64;
+        };
+    }
+
     static Target scan(ServerLevel level, MachineEntity machine) {
         var origin = machine.getBlockPos();
         var facing = machine.getBlockState().getValue(BlockStateProperties.HORIZONTAL_FACING);
@@ -34,8 +44,8 @@ final class Quarry {
         int width = digital ? 15 : name.endsWith("_horizontal") ? 9 : 3;
         boolean down = digital || name.endsWith("_vertical");
         int layer = width * (down ? width : 3);
-        int limit = layer * (down ? origin.getY() - level.getMinY() - 1 : 64);
-        for (int i = 0; i < 32 && machine.cursor < limit; i++) {
+
+        for (int i = 0; i < 32 && !finished(level, machine); i++) {
             int index = machine.cursor;
             var pos = locate(origin, facing, down, width, layer, index);
             if (!level.isLoaded(pos)) return null;
@@ -49,7 +59,7 @@ final class Quarry {
                 if (!drops.isEmpty()) return new Target(pos, state, drops);
             }
             machine.cursor++;
-            machine.setChanged();
+            level.blockEntityChanged(origin);
         }
         return null;
     }
