@@ -1,0 +1,23 @@
+plugins {
+    id 'java'
+    id 'net.neoforged.moddev' version '2.0.148'
+}
+group = 'dev.mmmachines'
+version = '26.3-1.0.0'
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+neoForge {
+    version = '26.3.0.119'
+    runs {
+        server {
+            server()
+            programArgument '--nogui'
+            if (project.hasProperty('smoke')) {
+                gameDirectory = file('build/smoke')
+                programArguments.addAll('--serverId', 'smoke', '--port', '0')
+            }
+        }
+        client { client() }
+    }
+    mods { mm_machines { sourceSet sourceSets.main } }
+}
+tasks.jar { from("LICENSE", "NOTICE.md") }
