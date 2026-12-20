@@ -22,3 +22,20 @@ neoForge {
 }
 tasks.jar { from("LICENSE", "NOTICE.md") }
 tasks.withType(JavaCompile).configureEach { options.compilerArgs += ['-Xlint:deprecation'] }
+
+if (project.hasProperty('smoke')) {
+    sourceSets.main.java.srcDir 'src/smoke/java'
+    tasks.jar { exclude 'dev/mmmachines/ServerSmoke*' }
+    def sandbox = layout.buildDirectory.dir('smoke').get().asFile
+    def passed = new File(sandbox, 'passed.txt')
+    tasks.named('runServer') {
+        doFirst {
+            sandbox.mkdirs()
+            passed.delete()
+            new File(sandbox, 'server.properties').text = "server-ip=127.0.0.1\nserver-port=0\nsync-chunk-writes=false\nspawn-protection=0\n"
+        }
+        doLast {
+            if (!passed.exists()) throw new GradleException('Machine smoke tests did not finish')
+        }
+    }
+}
