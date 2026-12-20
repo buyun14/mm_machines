@@ -1,0 +1,214 @@
+package dev.mmmachines;
+
+import java.util.Arrays;
+import java.util.List;
+import java.util.stream.IntStream;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.NonNullList;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.ContainerHelper;
+import net.minecraft.world.WorldlyContainer;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.ChestMenu;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.entity.BaseContainerBlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
+import net.neoforged.neoforge.transfer.energy.SimpleEnergyHandler;
+import net.neoforged.neoforge.transfer.item.WorldlyContainerWrapper;
+
+final class MachineEntity extends BaseContainerBlockEntity implements WorldlyContainer {
+    static final int INPUTS = 9;
+    private static final int SIZE = 27;
+    private static final int[] ALL = IntStream.range(0, SIZE).toArray();
+    private static final int[] OUTPUT = Arrays.copyOfRange(ALL, INPUTS, SIZE);
+    private NonNullList<ItemStack> inventory = NonNullList.withSize(SIZE, ItemStack.EMPTY);
+    private int progress;
+    private int fuel;
+    int cursor;
+    private String status = "idle";
+    final SimpleEnergyHandler power = new SimpleEnergyHandler(64000, 4000, 0) {
+        @Override protected void onEnergyChanged(int previous) { setChanged(); }
+    };
+
+    MachineEntity(BlockPos pos, BlockState state) {
+        super(Machines.type.get(), pos, state);
+    }
+
+    MachineBlock block() { return (MachineBlock) getBlockState().getBlock(); }
+    String family() { return BuiltInRegistries.BLOCK.getKey(block()).getNamespace(); }
+    @Override public int getContainerSize() { return SIZE; }
+    @Override protected NonNullList<ItemStack> getItems() { return inventory; }
+    @Override protected void setItems(NonNullList<ItemStack> items) { inventory = items; }
+    @Override protected Component getDefaultName() { return block().getName(); }
+
+    @Override
+    protected AbstractContainerMenu createMenu(int id, Inventory player) {
+        return ChestMenu.threeRows(id, player, this);
+    }
+
+    void open(Player player) {
+        player.sendOverlayMessage(Component.translatable("mm.status", Component.translatable("mm." + status),
+                progress * 100 / Production.duration(block().name), power.getAmountAsLong(), fuel));
+        if (!player.isShiftKeyDown()) player.openMenu(this);
+    }
+
+    @Override
+    protected void loadAdditional(ValueInput input) {
+        super.loadAdditional(input);
+        ContainerHelper.loadAllItems(input, inventory);
+        progress = input.getIntOr("progress", 0);
+        fuel = input.getIntOr("fuel", 0);
+        cursor = input.getIntOr("cursor", 0);
+        power.deserialize(input);
+    }
+
+    @Override
+    protected void saveAdditional(ValueOutput output) {
+        super.saveAdditional(output);
+        ContainerHelper.saveAllItems(output, inventory);
+        output.putInt("progress", progress);
+        output.putInt("fuel", fuel);
+        output.putInt("cursor", cursor);
+        power.serialize(output);
+    }
+
+    WorldlyContainerWrapper handler(Direction side) {
+        return new WorldlyContainerWrapper(this, side == null ? Direction.NORTH : side);
+    }
+
+    @Override public int[] getSlotsForFace(Direction side) { return side == Direction.DOWN ? OUTPUT : ALL; }
+    @Override public boolean canPlaceItem(int slot, ItemStack stack) { return slot < INPUTS; }
+    @Override public boolean canPlaceItemThroughFace(int slot, ItemStack stack, Direction side) {
+        return side != Direction.DOWN && canPlaceItem(slot, stack);
+    }
+    @Override public boolean canTakeItemThroughFace(int slot, ItemStack stack, Direction side) { return slot >= INPUTS; }
+
+    int signal() {
+        float filled = 0;
+        for (int slot : OUTPUT) {
+            var stack = getItem(slot);
+            if (!stack.isEmpty()) filled += (float) stack.getCount() / stack.getMaxStackSize();
+        }
+        return filled == 0 ? 0 : 1 + (int) (14 * filled / OUTPUT.length);
+    }
+
+    int find(Item item) {
+        for (int i = 0; i < INPUTS; i++) if (getItem(i).getItem() == item) return i;
+        return -1;
+    }
+
+    // Build a complete new output row before consuming anything, including secondary drops.
+    private ItemStack[] simulate(List<ItemStack> drops) {
+        ItemStack[] result = new ItemStack[OUTPUT.length];
+        for (int i = 0; i < result.length; i++) result[i] = getItem(OUTPUT[i]).copy();
+        for (var stack : drops) {
+            int left = stack.getCount();
+            for (int pass = 0; pass < 2 && left > 0; pass++) {
+                for (int i = 0; i < result.length && left > 0; i++) {
+                    var current = result[i];
+                    if (pass == 0 ? !ItemStack.isSameItemSameComponents(stack, current) : !current.isEmpty()) continue;
+                    int moved = Math.min(left, stack.getMaxStackSize() - current.getCount());
+                    result[i] = stack.copyWithCount(current.getCount() + moved);
+                    left -= moved;
+                }
+            }
+            if (left > 0) return null;
+        }
+        return result;
+    }
+
+    private int speed() {
+        int speed = 1;
+        for (int i = 0; i < INPUTS; i++) {
+            var stack = getItem(i);
+            if (stack.isEmpty()) continue;
+            var id = BuiltInRegistries.ITEM.getKey(stack.getItem());
+            if (!id.getNamespace().equals(family())) continue;
+            speed = Math.max(speed, switch (id.getPath()) {
+                case "item_upgrade_speed_world" -> 2;
+                case "item_upgrade_speed_nether" -> 4;
+                case "item_upgrade_speed_ender" -> 8;
+                case "item_upgrade_speed_creative" -> 1000;
+                default -> 1;
+            });
+        }
+        return speed;
+    }
+
+    // A work tick costs 10 FE. Solid fuel is converted only when the buffer runs low.
+    private boolean pay(int ticks) {
+        int stored = (int) power.getAmountAsLong();
+        int cost = ticks * 10;
+        if (stored + fuel < cost) {
+            int slot = find(Items.COAL);
+            if (slot < 0) slot = find(Items.CHARCOAL);
+            if (slot < 0) slot = find(Items.COAL_BLOCK);
+            if (slot < 0) return false;
+            fuel += getItem(slot).is(Items.COAL_BLOCK) ? 160000 : 16000;
+            removeItem(slot, 1);
+        }
+        fuel -= Math.max(0, cost - stored);
+        if (stored > 0) power.set(Math.max(0, stored - cost));
+        return true;
+    }
+
+    static void tick(Level level, BlockPos pos, BlockState state, MachineEntity machine) {
+        if ((level.getGameTime() + pos.asLong()) % 10 != 0) return;
+        machine.runCycle((ServerLevel) level);
+    }
+
+    void runCycle(ServerLevel level) {
+        if (level.hasNeighborSignal(worldPosition)) {
+            status = "paused";
+            return;
+        }
+        boolean quarry = block().name.startsWith("str_mining_machine");
+        Quarry.Target target = null;
+        Production.Job job;
+        if (quarry) {
+            if (find(Items.DIAMOND_PICKAXE) < 0) {
+                status = "idle";
+                return;
+            }
+            target = Quarry.scan(level, this);
+            job = target == null ? null : new Production.Job(target.drops());
+        } else {
+            job = Production.plan(level, this);
+        }
+        if (job == null) {
+            status = "idle";
+            return;
+        }
+        var result = simulate(job.output());
+        if (result == null) {
+            status = "full";
+            return;
+        }
+        int duration = Production.duration(block().name);
+        int speed = speed();
+        int work = Math.min(duration - progress, 10 * speed);
+        if (speed < 1000 && !pay(work)) {
+            status = "unpowered";
+            return;
+        }
+        status = "working";
+        progress += work;
+        setChanged();
+        if (progress < duration) return;
+        progress = 0;
+        if (target != null && !target.breakBlock(level, this)) return;
+        for (int slot : job.inputs()) removeItem(slot, 1);
+        for (int i = 0; i < result.length; i++) inventory.set(OUTPUT[i], result[i]);
+        setChanged();
+    }
+}

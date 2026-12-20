@@ -1,0 +1,21 @@
+{
+  "tab.mm_farming": "组合机械 · 农业",
+  "tab.mm_grinding": "组合机械 · 刷怪",
+  "tab.mm_mining": "组合机械 · 采矿",
+  "mm.space": "需要 %1$s × %1$s、%2$s 格高的空地，对准底面中心放置",
+  "mm.build": "对应制作台投入：%s + %s",
+  "mm.produce": "基础速度下每 %s 秒产出",
+  "mm.craft": "按目标机器提示，投入样本和催化剂",
+  "mm.dig": "放入钻石镐后会破坏地形，仅在已加载区块作业",
+  "mm.egg": "生物样本 + 大型精华 → 刷怪蛋",
+  "mm.crush": "破碎矿石、圆石、砂砾、黏土或烈焰棒等",
+  "mm.smelt": "按熔炉配方冶炼矿石和粗金属",
+  "mm.missing": "需要额外模组提供材料",
+  "mm.status": "%s · %s%% · %s FE · 燃料余量 %s FE",
+  "mm.idle": "等待材料或目标",
+  "mm.paused": "红石暂停",
+  "mm.full": "输出已满",
+  "mm.working": "运行中",
+  "mm.unpowered": "请加入煤炭或接入 FE",
+  "mm.rows": "首行放材料、燃料和升级，下两行取产物"
+}

@@ -1,0 +1,21 @@
+{
+  "tab.mm_farming": "Multipart Machines • Farming",
+  "tab.mm_grinding": "Multipart Machines • Grinding",
+  "tab.mm_mining": "Multipart Machines • Mining",
+  "mm.space": "Clear %1$s × %1$s blocks, %2$s high. Aim at the base center.",
+  "mm.build": "Crafter inputs: %s + %s",
+  "mm.produce": "Every %s s at base speed",
+  "mm.craft": "Insert a sample and catalyst shown on the machine tooltip.",
+  "mm.dig": "Diamond pickaxe enables terrain removal. Only loaded chunks.",
+  "mm.egg": "Mob sample + large essence → spawn egg",
+  "mm.crush": "Crush ores, cobblestone, gravel, clay or blaze rods.",
+  "mm.smelt": "Smelt ores and raw metals using furnace recipes.",
+  "mm.missing": "Requires items from an optional mod.",
+  "mm.status": "%s · %s%% · %s FE · Fuel %s FE",
+  "mm.idle": "Awaiting input or target",
+  "mm.paused": "Redstone paused",
+  "mm.full": "Output full",
+  "mm.working": "Working",
+  "mm.unpowered": "Add coal or connect FE",
+  "mm.rows": "Top row: inputs, fuel, speed upgrade. Below: outputs."
+}

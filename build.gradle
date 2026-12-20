@@ -21,3 +21,4 @@ neoForge {
     mods { mm_machines { sourceSet sourceSets.main } }
 }
 tasks.jar { from("LICENSE", "NOTICE.md") }
+tasks.withType(JavaCompile).configureEach { options.compilerArgs += ['-Xlint:deprecation'] }
